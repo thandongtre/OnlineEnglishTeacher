@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "Online English Teacher — Mr. Tran",
+  "short_name": "English Tutor",
+  "description": "Free English learning for Listening, Speaking, Reading and Writing, A1–C2, IELTS and TOEIC.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101b32",
+  "theme_color": "#101b32",
+  "icons": [{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b32">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Online English Teacher — Free English learning A1–C2, IELTS & TOEIC">
+  <meta property="og:description" content="Free self-study English lessons for Listening, Speaking, Reading and Writing. No account or login required.">
+  <meta property="og:url" content="https://onlineenglishteacher.pages.dev/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://onlineenglishteacher.pages.dev/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="description" content="Free English self-study from A1 to C2, with IELTS and TOEIC preparation, four-skill lessons, practice, review and local progress tracking.">
   <title>Online English Teacher — Mr. Tran | Free A1–C2, IELTS & TOEIC</title>
   <link rel="stylesheet" href="./style.css">
@@ -32,7 +42,7 @@
       <header class="topbar"><div><div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div><h1 id="page-title">Listening practice</h1></div><div class="top-actions"><label class="level-label">CEFR LEVEL<select id="level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label><label class="level-label goal-label">DAILY GOAL<select id="goal"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></label><div class="connection" id="connection"><i></i><span>Connecting</span></div></div></header>
       <section class="progress-strip" aria-label="Learning progress"><div><b id="progress-sessions">0</b><span>practice turns</span></div><div><b id="progress-level">B2</b><span>selected level</span></div><div><b id="progress-skills">0 / 4</b><span>skills practised</span></div></section>
       <section class="dashboard" aria-label="Personal learning dashboard">
-        <div class="dashboard-head"><div><h2>My learning dashboard</h2><p class="dashboard-sub">No account or sign-in of any kind. Your practice history stays in this browser.</p></div><div class="dashboard-actions"><button class="dashboard-btn" id="toggle-dashboard" type="button">Hide details</button><button class="dashboard-btn primary" id="make-plan" type="button">✦ Create my 4-week plan</button></div></div>
+        <div class="dashboard-head"><div><h2>My learning dashboard</h2><p class="dashboard-sub">No account or sign-in of any kind. Your practice history stays in this browser.</p></div><div class="dashboard-actions"><button class="dashboard-btn" id="toggle-dashboard" type="button">Hide details</button><button class="dashboard-btn primary" id="make-plan" type="button">✦ Create my 4-week plan</button><button class="dashboard-btn" id="export-progress" type="button">↓ Back up progress</button><button class="dashboard-btn" id="import-progress" type="button">↑ Restore backup</button><input id="progress-backup-file" type="file" accept="application/json,.json" hidden></div></div>
         <div id="dashboard-details"><div class="skill-grid">
           <div class="skill-card">🎧 Listening<b id="count-listening">0</b><span>practice turns</span><div class="skill-track"><i id="bar-listening" style="width:0%"></i></div></div>
           <div class="skill-card">🎙 Speaking<b id="count-speaking">0</b><span>practice turns</span><div class="skill-track"><i id="bar-speaking" style="width:0%"></i></div></div>
@@ -82,7 +92,7 @@
       <section class="welcome" id="welcome"><div class="portrait-wrap"><div class="portrait-glow"></div><img class="portrait" src="./mr-tran.jpg" alt="Mr. Tran, your English learning guide"><span class="portrait-status"><i></i> YOUR LEARNING GUIDE</span></div><div class="welcome-copy"><div class="eyebrow">FREE SELF-STUDY · NO SIGN-UP · START INSTANTLY</div><h2>Learn with <em>Mr. Tran.</em></h2><p>Start from A1 and build towards C2, or prepare for IELTS and TOEIC. Study all four skills with guided lessons, original practice materials, explanations and progress tracking. Core lessons work locally in your browser; automated feedback is clearly labelled where it is rule-based.</p><div class="skill-summary"><span>🎧 Listening</span><span>🎙 Speaking</span><span>📖 Reading</span><span>✍ Writing</span></div><div class="chips"><button class="suggestion" data-mode="placement">Find my level</button><button class="suggestion" data-mode="listening">Start a listening lesson</button><button class="suggestion" data-mode="speaking">Practise speaking</button></div></div></section>
       <section class="chat" id="chat" aria-live="polite"></section>
       <div class="practice-tools" id="practice-tools" hidden><button id="listen-answer" class="tool-btn">🔊 Listen to teacher</button><button id="mic" class="tool-btn">🎙 Start speaking</button><span id="voice-status" class="voice-status">Voice tools use your browser speech features; microphone access is requested only when you press Start speaking.</span></div>
-      <footer class="composer-area"><div class="composer"><textarea id="message" rows="1" placeholder="Type your answer in English or Vietnamese..."></textarea><button id="send" class="send" aria-label="Send message">➤</button></div><div class="composer-note"><span id="mode-hint">Listening: listen to a short passage, then answer the questions.</span><span>ENTER to send · SHIFT + ENTER for a new line</span></div></footer>
+      <footer class="composer-area"><div class="composer"><textarea id="message" rows="1" placeholder="Type your answer in English or Vietnamese..."></textarea><button id="send" class="send" aria-label="Send message">➤</button></div><div class="composer-note"><span id="mode-hint">Listening: listen to a short passage, then answer the questions.</span><span>ENTER to send · SHIFT + ENTER for a new line · If AI feedback is enabled, your text is sent to Cloudflare for processing; do not share sensitive information.</span></div></footer>
     </main>
   </div>
   <script src="./course-content.js" defer></script>

@@ -9,6 +9,9 @@ const windows = new Map();
 function allowRequest(ip) {
   const now = Date.now();
   const current = windows.get(ip);
+  if (windows.size > 5000) {
+    for (const [key, value] of windows) if (now - value.start > 60_000) windows.delete(key);
+  }
   if (!current || now - current.start > 60_000) {
     windows.set(ip, { start: now, count: 1 });
     return true;
@@ -56,6 +59,8 @@ export default {
       if (message.length > 7000) return json({ error: "Your message is too long. Please keep it under 7,000 characters." }, 413);
       const allowedModes = new Set(["listening", "speaking", "reading", "writing", "chat", "roleplay", "vocabulary", "quiz", "placement", "assessment", "diagnostic"]);
       const safeMode = allowedModes.has(mode) ? mode : "chat";
+      const allowedLevels = new Set(["A1","A2","B1","B2","C1","C2","4.0","4.5","5.0","5.5","6.0","6.5","7.0","7.5","8.0","8.5","9.0","250","300","350","400","450","500","550","600","650","700","750","800","850","900","950","990"]);
+      const safeLevel = allowedLevels.has(level) ? level : "A1";
       const history = Array.isArray(body.history) ? body.history.slice(-6).map(item => ({
         role: item && item.role === "assistant" ? "assistant" : "user",
         content: String(item && item.content || "").slice(0, 1600)
@@ -63,7 +68,7 @@ export default {
       try {
         const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
           messages: [
-            { role: "system", content: `${SYSTEM_PROMPT}\nLearner level: ${level}. Current activity: ${safeMode}.` },
+            { role: "system", content: `${SYSTEM_PROMPT}\nLearner level: ${safeLevel}. Current activity: ${safeMode}.` },
             ...history,
             { role: "user", content: message }
           ],
@@ -80,6 +85,14 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       return json({ error: "Unknown API endpoint." }, 404);
     }
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("X-Frame-Options", "DENY");
+    headers.set("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)");
+    headers.set("Cross-Origin-Opener-Policy", "same-origin");
+    headers.set("Content-Security-Policy", "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests");
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   }
 };

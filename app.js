@@ -75,3 +75,31 @@ function renderReviewCards(){const host=$('review-list');if(!host)return;host.re
 $('save-review')?.addEventListener('click',()=>{const prompt=$('review-prompt').value.trim(),answer=$('review-answer').value.trim(),explanation=$('review-explanation').value.trim();if(!prompt||!answer){setLabMessage('review-list','Enter both a prompt and an answer.');return;}const cards=getReviewCards();cards.push({localId:crypto.randomUUID?crypto.randomUUID():String(Date.now()),prompt,answer,explanation,dueAt:new Date().toISOString(),intervalDays:0,repetitions:0});localWrite(REVIEW_KEY,cards.slice(-300));$('review-prompt').value='';$('review-answer').value='';$('review-explanation').value='';setLabMessage('review-list','Saved. Try recalling the answer before revealing it.');renderReviewCards();});
 $('load-review')?.addEventListener('click',renderReviewCards);
 renderLocalErrors();
+
+
+// Portable learner backup: data stays on this device unless the learner exports it.
+const BACKUP_KEYS=['mr-tran-learning-progress-v1','mr-tran-review-cards-v1','mr-tran-error-book-v1','ote-course-completed-v2','ote-writing-portfolio-v1','ote-course-quiz-attempts-v1'];
+function exportLearnerData(){
+  const payload={format:'online-english-teacher-backup',version:1,createdAt:new Date().toISOString(),data:{}};
+  BACKUP_KEYS.forEach(k=>{try{const raw=localStorage.getItem(k);if(raw!==null)payload.data[k]=JSON.parse(raw);}catch{}});
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`english-learning-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function restoreLearnerData(file){
+  if(!file)return;
+  if(file.size>2*1024*1024){alert('Backup file is too large (maximum 2 MB).');return;}
+  file.text().then(raw=>{
+    const backup=JSON.parse(raw);
+    if(backup?.format!=='online-english-teacher-backup'||backup?.version!==1||!backup.data||typeof backup.data!=='object')throw new Error('This is not a supported learning backup.');
+    const entries=Object.entries(backup.data).filter(([k])=>BACKUP_KEYS.includes(k));
+    if(!entries.length)throw new Error('No recognised learning data was found in this backup.');
+    if(!confirm(`Restore ${entries.length} saved data categories? Existing data in these categories will be replaced.`))return;
+    entries.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
+    alert('Backup restored. The page will reload to display your saved progress.');location.reload();
+  }).catch(err=>alert(`Could not restore backup: ${err.message||'Invalid file'}`));
+}
+$('export-progress')?.addEventListener('click',exportLearnerData);
+$('import-progress')?.addEventListener('click',()=>$('progress-backup-file')?.click());
+$('progress-backup-file')?.addEventListener('change',e=>{restoreLearnerData(e.target.files?.[0]);e.target.value='';});
+
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

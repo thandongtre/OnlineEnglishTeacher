@@ -1,0 +1,30 @@
+QUALITY ASSURANCE REPORT — BUILD PACKAGE
+
+Scope: static source package checks executed in the build environment. These checks do not prove that the files are deployed or functioning on the public Cloudflare domain.
+
+PASSED
+- JavaScript syntax: app.js, course-library.js, course-content.js and sw.js.
+- Worker module syntax: _worker.js.
+- HTML structure: 63 unique IDs; no duplicate IDs.
+- Static asset references: all local references in index.html exist.
+- DOM references: all 46 literal DOM IDs used by app.js exist in index.html. Course-library IDs that are created dynamically by lesson rendering are expected not to exist until a lesson is opened.
+- Course data: 30 core packs; 10 CEFR, 10 IELTS and 10 TOEIC packs; required content fields present; all quiz answer indexes valid.
+- Worker mock tests: /api/health without AI; /api/tutor returns 503 without AI; malformed JSON returns 400 with AI configured; empty message returns 400; oversized message returns 413; mocked AI response returns 200.
+- Static response security headers: CSP, X-Frame-Options and X-Content-Type-Options present.
+- ZIP integrity: checked with unzip -t.
+
+NOT YET VERIFIED
+- Real Cloudflare Pages production deployment and live route behavior.
+- Real Workers AI binding, model availability, quota and production rate-limiting rule.
+- Full browser end-to-end testing across Chrome, Edge, Firefox, Safari and mobile devices.
+- Microphone permissions, speech-recognition provider behavior and actual pronunciation quality.
+- Offline service-worker behavior on a deployed HTTPS origin.
+- Independent pedagogical review of every lesson and official exam-score calibration.
+
+HONEST QUALITY LIMITATIONS
+- The 330 lesson instances are adapted from 30 core topic packs, not 330 fully independent long-form curricula.
+- Browser text-to-speech is not studio-recorded audio. Speech-recognition transcripts cannot reliably score pronunciation.
+- IELTS and TOEIC activities are practice simulations, not official tests or score predictions.
+- Learner data is stored locally in the browser and does not sync between devices.
+
+A 10/10 or "perfect" claim is not supported until the unverified items are tested and content is independently reviewed.
