@@ -64,14 +64,6 @@ The interface uses larger, bolder typography and high-contrast programme cards. 
 - Writing samples are learning models, not guaranteed IELTS band-score exemplars. IELTS criteria and official test formats should be checked against current official materials.
 - Progress remains local to the browser using localStorage; there is no account or cloud sync.
 
-## Standards references used for lesson design
-
-- Council of Europe CEFR descriptors: https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors
-- IELTS scoring detail and four skill assessment information: https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail
-- IELTS Writing preparation and assessment criteria: https://ielts.org/take-a-test/preparation-resources/writing-test-resources
-- ETS TOEIC Listening & Reading overview: https://www.ets.org/toeic/about/listening-reading.html
-- ETS TOEIC Speaking & Writing overview: https://www.ets.org/toeic/about/speaking-writing.html
-
 
 ## Integrated static course-library upgrade
 The static Cloudflare Pages entry point (`index.html`) now loads `course-content.js` and `course-library.js` so the public static site actually exposes the 33-level CEFR/IELTS/TOEIC course library. It includes 330 level-specific lesson instances, four skill tabs, 40 guided practice steps per lesson, original source scripts/passages/models, one comprehension check per lesson, lesson completion tracking, quiz accuracy tracking, browser TTS, browser speech recognition where supported, and a local writing portfolio.
