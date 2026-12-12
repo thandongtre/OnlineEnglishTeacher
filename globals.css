@@ -56,3 +56,11 @@
 body {
   margin: 0px !important;
 }
+
+
+/* Readability-first learning interface */
+html { scroll-behavior: smooth; }
+body { font-size: 17px; line-height: 1.65; color: #172033; }
+button, input, select, textarea { font: inherit; }
+button { font-weight: 700; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }

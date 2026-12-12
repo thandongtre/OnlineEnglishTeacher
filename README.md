@@ -48,3 +48,9 @@ The Next.js static export setting writes the ready-to-publish website into `out/
 - Council of Europe, CEFR descriptors: https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors
 - IELTS scoring in detail: https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail
 - ETS TOEIC Listening & Reading: https://www.ets.org/toeic/about/listening-reading.html\n- ETS TOEIC Speaking & Writing: https://www.in.ets.org/toeic/test-takers/about/speaking-writing.html\n- ETS TOEIC score mapping: https://www.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf
+
+## Expanded public course directory
+
+The homepage now displays every level in all three programmes: CEFR A1–C2, IELTS 4.0–9.0 (0.5 steps), and TOEIC 250–990 (listed targets). Select any level card to jump to that course. Each of the 33 levels contains 10 lessons. Every lesson includes all four skills, ten micro-practice steps per skill, warm-up, model response frame, vocabulary, language focus, extension challenge and self-assessment. This creates 13,200 skill-specific micro-practice steps across the 330 lessons.
+
+The interface uses larger, bolder typography and high-contrast programme cards. It remains free and does not require registration or login. Progress is saved in the current browser only.

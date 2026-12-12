@@ -27,6 +27,51 @@ function tutorReply(input: string, level: Level, lessonTip: string, words: [stri
   return `Good effort! Try using today's model sentence as a guide. ${lessonTip} This version works offline with built-in lessons and does not generate AI answers.`;
 }
 
+
+const PROGRAM_LEVELS = {
+  CEFR: ["A1", "A2", "B1", "B2", "C1", "C2"],
+  IELTS: ["4.0", "4.5", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0", "8.5", "9.0"],
+  TOEIC: ["250", "300", "350", "400", "450", "500", "550", "600", "650", "700", "750", "800", "850", "900", "950", "990"],
+} as const;
+
+function ProgramDirectory() {
+  const groups = [
+    { key: "CEFR" as const, name: "GENERAL ENGLISH · CEFR", subtitle: "Lộ trình năng lực tổng quát từ người mới bắt đầu đến thành thạo", detail: "6 cấp độ · 60 bài học · đủ 4 kỹ năng", tone: "border-blue-200 bg-blue-50", accent: "bg-blue-700" },
+    { key: "IELTS" as const, name: "IELTS ACADEMIC & GENERAL", subtitle: "Luyện kỹ năng và chiến lược theo từng nấc điểm IELTS", detail: "11 mức band · 110 bài học · đủ 4 kỹ năng", tone: "border-violet-200 bg-violet-50", accent: "bg-violet-700" },
+    { key: "TOEIC" as const, name: "TOEIC & WORKPLACE ENGLISH", subtitle: "Tiếng Anh công sở, giao tiếp doanh nghiệp và luyện thi", detail: "16 mức điểm · 160 bài học · đủ 4 kỹ năng", tone: "border-emerald-200 bg-emerald-50", accent: "bg-emerald-700" },
+  ];
+  function choose(track: "CEFR" | "IELTS" | "TOEIC", level: string) {
+    window.dispatchEvent(new CustomEvent("select-course-level", { detail: { track, level } }));
+    document.getElementById("course-library")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  return <section id="all-programs" className="mx-auto max-w-7xl px-5 pb-12">
+    <div className="mb-7 text-center">
+      <p className="text-base font-black uppercase tracking-[.16em] text-blue-700">CHỌN CHƯƠNG TRÌNH HỌC CỦA BẠN</p>
+      <h2 className="mt-2 text-3xl font-black leading-tight text-slate-950 sm:text-4xl">TẤT CẢ CHƯƠNG TRÌNH & CẤP ĐỘ</h2>
+      <p className="mx-auto mt-3 max-w-3xl text-lg font-semibold leading-8 text-slate-700">Chọn đúng chương trình và trình độ hiện tại. Mỗi cấp độ có 10 bài học chuyên sâu, phát triển đồng đều Nghe – Nói – Đọc – Viết.</p>
+      <div className="mt-4 inline-flex flex-wrap justify-center gap-2 rounded-2xl border-2 border-emerald-200 bg-emerald-50 px-5 py-3 text-base font-black text-emerald-900"><span>MIỄN PHÍ 100%</span><span>·</span><span>KHÔNG ĐĂNG NHẬP</span><span>·</span><span>KHÔNG GIỚI HẠN TRUY CẬP</span></div>
+    </div>
+    <div className="space-y-7">
+      {groups.map((group) => <section key={group.key} className={`rounded-3xl border-2 ${group.tone} p-5 shadow-sm sm:p-7`}>
+        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div><p className="text-sm font-black tracking-widest text-slate-600">{group.name}</p><h3 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">{group.key === "CEFR" ? "Tiếng Anh tổng quát A1 – C2" : group.key === "IELTS" ? "Luyện IELTS Band 4.0 – 9.0" : "Luyện TOEIC 250 – 990"}</h3><p className="mt-2 text-base font-semibold leading-7 text-slate-700">{group.subtitle}</p></div>
+          <div className="w-fit rounded-xl bg-white/90 px-4 py-3 text-sm font-black text-slate-800 shadow-sm">{group.detail}</div>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          {PROGRAM_LEVELS[group.key].map((level, idx) => <button key={level} onClick={() => choose(group.key, level)} className="group min-h-[112px] rounded-2xl border-2 border-white bg-white p-4 text-left shadow-sm transition hover:-translate-y-1 hover:border-slate-300 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-blue-200">
+            <span className="block text-xs font-black uppercase tracking-wider text-slate-500">{group.key === "CEFR" ? `LEVEL ${idx + 1}` : group.key === "IELTS" ? "IELTS BAND" : "TOEIC TARGET"}</span>
+            <span className="mt-1 block text-3xl font-black leading-none text-slate-950 sm:text-4xl">{level}</span>
+            <span className={`mt-3 inline-flex rounded-lg ${group.accent} px-3 py-1.5 text-xs font-black text-white`}>CHỌN HỌC →</span>
+          </button>)}
+        </div>
+      </section>)}
+    </div>
+    <div className="mt-7 grid gap-3 sm:grid-cols-4">
+      {[ ["🎧", "LISTENING", "Nghe hiểu và bắt ý"], ["🗣️", "SPEAKING", "Phát âm và giao tiếp"], ["📖", "READING", "Đọc hiểu và phân tích"], ["✍️", "WRITING", "Viết rõ ràng, chính xác"] ].map(([icon, title, desc]) => <div key={title} className="rounded-2xl border-2 border-slate-200 bg-white p-4 text-center"><span className="text-3xl">{icon}</span><p className="mt-2 text-lg font-black text-slate-950">{title}</p><p className="mt-1 text-sm font-semibold text-slate-600">{desc}</p></div>)}
+    </div>
+  </section>;
+}
+
 export default function Home() {
   const [level, setLevel] = useState<Level>("A1");
   const [skill, setSkill] = useState<Skill>("Listening");
@@ -51,8 +96,9 @@ export default function Home() {
   const item = questions[question % questions.length];
 
   return <main className="min-h-screen bg-slate-50 text-slate-800">
-    <header className="border-b bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><a href="#top" className="text-xl font-black text-blue-700">Free English Tutor</a><span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">No account · Free practice</span></div></header>
-    <section id="top" className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1.3fr_.7fr]"><div><p className="text-sm font-bold uppercase tracking-widest text-blue-600">Start learning instantly</p><h1 className="mt-3 text-4xl font-black leading-tight text-slate-900 sm:text-5xl">Improve your English, <span className="text-blue-600">one step at a time.</span></h1><p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Practise listening, speaking, reading and writing from A1 to C2. No registration, login, email, password, API key or payment.</p><div className="mt-6 flex flex-wrap items-center gap-3"><label htmlFor="level" className="font-bold">Choose level</label><select id="level" value={level} onChange={(e) => setLevel(e.target.value as Level)} className="rounded-xl border bg-white px-4 py-3 font-semibold">{(["A1","A2","B1","B2","C1","C2"] as Level[]).map((v) => <option key={v}>{v}</option>)}</select></div></div><aside className="rounded-3xl bg-slate-900 p-7 text-white"><p className="text-sm font-semibold text-blue-200">Your progress on this device</p><p className="mt-4 text-4xl font-black">{done}</p><p className="text-sm text-slate-300">activities completed</p><div className="mt-5 h-2 rounded-full bg-slate-700"><div className="h-2 rounded-full bg-cyan-400" style={{width:`${Math.min(100,done*10)}%`}}/></div><p className="mt-3 text-xs text-slate-400">Saved in this browser only. No account or cloud profile.</p><button onClick={() => { setDone(0); try { localStorage.removeItem("free-english-progress"); } catch {} }} className="mt-4 text-xs text-blue-200 underline">Reset progress</button></aside></section>
+    <header className="border-b bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><a href="#top" className="text-2xl font-black text-blue-800 sm:text-3xl">Free English Tutor</a><span className="rounded-full bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-900">No account · Free practice</span></div></header>
+    <section id="top" className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1.3fr_.7fr]"><div><p className="text-sm font-bold uppercase tracking-widest text-blue-600">Start learning instantly</p><h1 className="mt-3 text-4xl font-black leading-tight text-slate-900 sm:text-5xl">HỌC TIẾNG ANH TOÀN DIỆN, <span className="text-blue-600">TỪ CƠ BẢN ĐẾN NÂNG CAO.</span></h1><p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Kho học tiếng Anh trực tuyến miễn phí. Chọn CEFR A1–C2, IELTS 4.0–9.0 hoặc TOEIC 250–990. Học đầy đủ Nghe, Nói, Đọc, Viết — không cần đăng ký hay đăng nhập.</p><div className="mt-6 flex flex-wrap items-center gap-3"><label htmlFor="level" className="font-bold">Choose level</label><select id="level" value={level} onChange={(e) => setLevel(e.target.value as Level)} className="rounded-xl border bg-white px-4 py-3 font-semibold">{(["A1","A2","B1","B2","C1","C2"] as Level[]).map((v) => <option key={v}>{v}</option>)}</select></div></div><aside className="rounded-3xl bg-slate-900 p-7 text-white"><p className="text-sm font-semibold text-blue-200">Your progress on this device</p><p className="mt-4 text-4xl font-black">{done}</p><p className="text-sm text-slate-300">activities completed</p><div className="mt-5 h-2 rounded-full bg-slate-700"><div className="h-2 rounded-full bg-cyan-400" style={{width:`${Math.min(100,done*10)}%`}}/></div><p className="mt-3 text-xs text-slate-400">Saved in this browser only. No account or cloud profile.</p><button onClick={() => { setDone(0); try { localStorage.removeItem("free-english-progress"); } catch {} }} className="mt-4 text-xs text-blue-200 underline">Reset progress</button></aside></section>
+    <ProgramDirectory />
     <section className="mx-auto max-w-6xl px-5 pb-12"><div className="mb-5 flex flex-wrap gap-2">{skills.map((s) => <button key={s} onClick={() => setSkill(s)} className={`rounded-full px-5 py-3 text-sm font-bold ${skill===s?"bg-blue-600 text-white":"border bg-white hover:border-blue-400"}`}>{s}</button>)}</div>
       <div className="grid gap-6 lg:grid-cols-2"><article className="rounded-3xl border bg-white p-6 shadow-sm sm:p-8"><p className="text-xs font-bold uppercase tracking-widest text-blue-600">{skill} · {level}</p><h2 className="mt-2 text-2xl font-black text-slate-900">{lesson.title}</h2><div className="mt-5 rounded-2xl bg-slate-50 p-5"><p className="text-xs font-bold uppercase text-slate-500">Model sentence</p><p className="mt-2 text-lg font-semibold leading-8">{lesson.text}</p><button onClick={speak} className="mt-4 rounded-xl border border-blue-200 bg-white px-4 py-2 text-sm font-bold text-blue-700">▶ Listen</button></div>
       {skill==="Listening" && <div className="mt-5"><p className="font-bold">Listening task</p><p className="mt-2 text-sm text-slate-600">Listen twice. Identify the topic and the key information.</p><button onClick={complete} className="mt-3 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white">Mark complete</button></div>}

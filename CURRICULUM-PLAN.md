@@ -1,24 +1,37 @@
-# Curriculum design notes
+# Curriculum architecture – expanded edition
 
-## Structure
-33 level pathways × 10 lessons = 330 lessons. Every lesson includes all four skills, a language focus, active vocabulary, a learning outcome and a self-checklist.
+## Public homepage programme directory
 
-## CEFR
-Six independent pathways (A1–C2) use communicative can-do progression. Tasks move from short familiar exchanges and simple messages to complex argument, nuance, register and flexible academic/professional communication.
+The homepage visibly presents all three learning programmes and every available target level. Learners can select a level directly from the programme cards; the page then opens the corresponding course pathway.
 
-## IELTS
-Eleven practice targets (4.0, 4.5, …, 9.0) use half-band steps. Tasks practise listening and reading comprehension, spoken development, and writing forms relevant to Academic and General Training. The band progression is a pedagogical target, not an official conversion or score guarantee. Learners should use official descriptors and test materials for formal preparation.
+- CEFR General English: A1, A2, B1, B2, C1, C2 (6 levels)
+- IELTS preparation: 4.0 through 9.0 in 0.5-band increments (11 targets)
+- TOEIC preparation: 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 990 (16 targets)
 
-## TOEIC
-Sixteen Listening & Reading total-score targets (250, 300, …, 950, 990). The contexts cover workplace communication: calls, announcements, meetings, schedules, HR, transactions, logistics, policies and reports. Speaking and Writing tasks are included as separate learning modules; TOEIC Speaking & Writing has its own scoring system.
+Total: 33 selectable levels and 330 lessons (10 lessons per level).
 
-## Lesson flow
-1. Preview the topic and target language.
-2. Listen for gist, then details and inference.
-3. Speak from keywords, record or practise with a partner, then self-review.
-4. Read for purpose, main idea, detail, paraphrase and evidence.
-5. Write for audience and purpose; revise organisation, vocabulary and grammar.
-6. Save the outputs in a learner portfolio and complete the self-checklist.
+## Four-skill lesson architecture
 
-## Evidence and limitations
-The curriculum is an original instructional sequence informed by public CEFR, IELTS and ETS descriptions. It is not official test content, a validated placement test, an official score predictor or a certificate. Audio resources are not embedded in this curriculum component; the learner needs a teacher, partner or accessible audio source for authentic listening and speaking practice.
+Every lesson contains a dedicated task for Listening, Speaking, Reading and Writing. Each skill task is expanded into a ten-step practice sequence, giving 40 micro-practice steps per lesson and 13,200 skill-specific practice steps across the 330-lesson library. The lesson also includes:
+
+- A measurable level-appropriate goal and real-world context
+- A pre-learning warm-up
+- A model response frame
+- Language focus and topic vocabulary
+- Four distinct skill tasks and their ten-step practice sequences
+- A stretch challenge
+- Learning outcomes and a self-review checklist
+
+The ten-step banks cover prediction, gist, detail, paraphrase and inference for Listening; pronunciation, shadowing, fluency, examples and follow-up questions for Speaking; skimming, scanning, text structure, vocabulary inference and evidence for Reading; and task analysis, planning, drafting, cohesion and editing for Writing.
+
+## Readability and access
+
+- All programme levels are visible on the homepage without opening a dropdown.
+- Level cards are large, high-contrast and keyboard accessible.
+- Typography and body line-height are increased for easier reading.
+- No account, login, email, password or paid subscription is required.
+- Course progress is stored locally in the learner's browser.
+
+## Assessment notes
+
+IELTS and TOEIC activities are practice resources, not official examinations or score guarantees. TOEIC Listening & Reading and TOEIC Speaking & Writing are distinct test programmes; the TOEIC 250–990 target labels refer to the Listening & Reading score scale, while separate Speaking and Writing practice is provided in the course.
