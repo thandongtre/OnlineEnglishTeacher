@@ -1,30 +1,22 @@
-QUALITY ASSURANCE REPORT — BUILD PACKAGE
+EXPANDED CURRICULUM BUILD — QA REPORT
+Build date: 2026-12-12
 
-Scope: static source package checks executed in the build environment. These checks do not prove that the files are deployed or functioning on the public Cloudflare domain.
+CHANGES
+- Expanded the course catalogue from 10 to 100 named lesson titles per level.
+- 33 programme levels (6 CEFR + 11 IELTS + 16 TOEIC) now expose 3,300 level-specific lesson choices.
+- Added ten curriculum domains with ten named topics each.
+- Added level-sensitive lesson generation for A1, A2, B1, B2, C1 and C2, including distinct reading complexity, task expectations, language focus and writing demands.
+- IELTS lessons use academic/general communication framing; TOEIC lessons use workplace framing.
+- Removed the course-library search input and search event handler. All 100 lesson titles are rendered as direct-select buttons after a level is chosen.
+- Kept optional response boxes only inside practice activities; they are not required to browse or open lessons.
 
-PASSED
-- JavaScript syntax: app.js, course-library.js, course-content.js and sw.js.
-- Worker module syntax: _worker.js.
-- HTML structure: 63 unique IDs; no duplicate IDs.
-- Static asset references: all local references in index.html exist.
-- DOM references: all 46 literal DOM IDs used by app.js exist in index.html. Course-library IDs that are created dynamically by lesson rendering are expected not to exist until a lesson is opened.
-- Course data: 30 core packs; 10 CEFR, 10 IELTS and 10 TOEIC packs; required content fields present; all quiz answer indexes valid.
-- Worker mock tests: /api/health without AI; /api/tutor returns 503 without AI; malformed JSON returns 400 with AI configured; empty message returns 400; oversized message returns 413; mocked AI response returns 200.
-- Static response security headers: CSP, X-Frame-Options and X-Content-Type-Options present.
-- ZIP integrity: checked with unzip -t.
+STATIC CHECKS
+- course-library.js: node --check passed.
+- app.js: node --check passed.
+- Verified the course search control and its handler are absent from the updated course-library UI.
+- Verified all 10 curriculum domains are represented in source; each contains 10 lesson titles.
 
-NOT YET VERIFIED
-- Real Cloudflare Pages production deployment and live route behavior.
-- Real Workers AI binding, model availability, quota and production rate-limiting rule.
-- Full browser end-to-end testing across Chrome, Edge, Firefox, Safari and mobile devices.
-- Microphone permissions, speech-recognition provider behavior and actual pronunciation quality.
-- Offline service-worker behavior on a deployed HTTPS origin.
-- Independent pedagogical review of every lesson and official exam-score calibration.
-
-HONEST QUALITY LIMITATIONS
-- The 330 lesson instances are adapted from 30 core topic packs, not 330 fully independent long-form curricula.
-- Browser text-to-speech is not studio-recorded audio. Speech-recognition transcripts cannot reliably score pronunciation.
-- IELTS and TOEIC activities are practice simulations, not official tests or score predictions.
-- Learner data is stored locally in the browser and does not sync between devices.
-
-A 10/10 or "perfect" claim is not supported until the unverified items are tested and content is independently reviewed.
+NOT CLAIMED / STILL REQUIRES LIVE DEPLOYMENT TEST
+- This build has not been deployed to the user's Cloudflare Pages project.
+- End-to-end interaction tests on the public domain, mobile-device testing, accessibility audit and production network/console verification have not been completed in this environment.
+- Therefore this package is an expanded deployment candidate, not a claim of a verified 10/10 production website.
