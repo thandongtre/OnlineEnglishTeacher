@@ -71,3 +71,15 @@ The interface uses larger, bolder typography and high-contrast programme cards. 
 - IELTS Writing preparation and assessment criteria: https://ielts.org/take-a-test/preparation-resources/writing-test-resources
 - ETS TOEIC Listening & Reading overview: https://www.ets.org/toeic/about/listening-reading.html
 - ETS TOEIC Speaking & Writing overview: https://www.ets.org/toeic/about/speaking-writing.html
+
+
+## Integrated static course-library upgrade
+The static Cloudflare Pages entry point (`index.html`) now loads `course-content.js` and `course-library.js` so the public static site actually exposes the 33-level CEFR/IELTS/TOEIC course library. It includes 330 level-specific lesson instances, four skill tabs, 40 guided practice steps per lesson, original source scripts/passages/models, one comprehension check per lesson, lesson completion tracking, quiz accuracy tracking, browser TTS, browser speech recognition where supported, and a local writing portfolio.
+
+The 330 instances are adapted from 30 original core topic packs, not 330 completely independent long-form content packs. Browser TTS is not studio audio. The local writing checklist is heuristic and not AI correction. This build intentionally avoids a generative AI provider and therefore cannot promise reliable automated speaking/writing scores.
+
+
+## Optional AI feedback layer
+`_worker.js` exposes a same-origin `/api/tutor` endpoint backed by Cloudflare Workers AI when the Pages project has an `AI` binding. The default model is `@cf/zai-org/glm-4.7-flash`. The browser never receives an AI secret; the endpoint validates message size, limits recent chat history, and has a best-effort isolate-local request guard. For production, configure a Cloudflare Rate Limiting rule because isolate memory is not a global limiter.
+
+To enable it, open the Cloudflare Pages project → Settings → production environment → Bindings → Add → Workers AI, name the binding `AI`, save, and redeploy. `/api/health` reports whether it is active. Without this binding the site remains in prepared-content/local-checklist mode. Cloudflare Workers AI currently offers 10,000 Neurons/day on the Free plan; usage above that allocation requires Workers Paid. This is a limited free allowance, not unlimited AI inference. When enabled, learner submissions are sent to Cloudflare for processing; the UI warns users not to submit sensitive personal information.

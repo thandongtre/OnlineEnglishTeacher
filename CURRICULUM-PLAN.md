@@ -31,3 +31,11 @@ The current release contains 30 authored topic packs (ten for each programme). T
 ## Audio and privacy
 
 Audio playback uses browser Speech Synthesis, so spoken audio is generated on the learner's device from the visible script. It is not a pre-recorded studio MP3. Progress is stored locally in the browser; no account, login, paid API or cloud profile is required.
+
+
+## Static live-site integration and quality boundaries
+The deployed static homepage now includes the course library directly: CEFR A1–C2, IELTS 4.0–9.0 in half bands, TOEIC 250–990. There are 33 levels and 10 lesson instances per level (330 instances). Each lesson exposes four skill tabs and 10 guided steps per skill (13,200 guided steps total).
+
+The content base remains 30 original core topic packs (10 per programme), adapted across level stages. Do not describe these as 330 wholly unique long-form source packs or as thousands of fully independent lessons. Each lesson currently has one primary comprehension MCQ. A next content phase should author multiple independently verified question items, additional distinct passages/audio scripts and validated answer rationales for each level.
+
+The site remains fully static and free: browser TTS, browser speech recognition where supported, local progress, and rule-based writing checklist. It does not use a generative AI backend, so it must not claim to provide reliable AI scoring or detailed personalized correction. A genuine AI feedback layer requires a secure server-side integration and clear usage/privacy limits.
