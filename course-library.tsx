@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { LESSON_CONTENT } from "./lesson-content";
 
 type Track = "CEFR" | "IELTS" | "TOEIC";
 type SkillName = "Listening" | "Speaking" | "Reading" | "Writing";
-type Lesson = { title: string; goal: string; context: string; listening: string; speaking: string; reading: string; writing: string; language: string; vocabulary: string[]; deliverable: string; checklist: string[]; warmup: string; model: string; challenge: string; review: string[]; skillActivities: Record<SkillName,string[]>; };
+type Lesson = { title: string; goal: string; context: string; listening: string; speaking: string; reading: string; writing: string; language: string; vocabulary: string[]; deliverable: string; checklist: string[]; warmup: string; model: string; challenge: string; review: string[]; skillActivities: Record<SkillName,string[]>; audioScript:string; dialogue:string; readingText:string; writingModel:string; quizQuestion:string; quizOptions:string[]; quizCorrect:number; quizWhy:string; };
 
 const topics: Record<Track, string[]> = {
   CEFR: ["Personal identity and introductions","Daily routines and time management","People, places and relationships","Food, shopping and services","Travel, directions and experiences","Health, lifestyle and wellbeing","Education, work and technology","Culture, media and the environment","Ideas, evidence and problem-solving","Independent communication project"],
@@ -154,6 +155,14 @@ const reviewItems = [
  "I can revise my written work for meaning, grammar, vocabulary and organisation."
 ];
 
+function getCoreMaterial(track:Track,index:number,stage:string,level:string) {
+ const core=LESSON_CONTENT[track][index];
+ const stageGuide:Record<string,string>={A1:"Use short, clear sentences and familiar words. Pause after each idea.",A2:"Connect ideas with because, but, so, first and then.",B1:"Develop answers with a reason, a relevant detail and a specific example.",B2:"Compare alternatives, explain consequences and support your position with evidence.",C1:"Use precise vocabulary, qualify claims and maintain an appropriate register.",C2:"Express subtle distinctions economically; adapt tone, emphasis and wording to audience and purpose."};
+ const guide=stageGuide[stage] || stageGuide.B1;
+ const extension=stage==="A1"||stage==="A2"?" Focus on familiar words, names, numbers and the main action.":stage==="B1"||stage==="B2"?" Listen for paraphrase, sequence markers, reasons and examples.":" Analyse implied meaning, speaker stance, qualification and the relationship between claims.";
+ return {audioScript:core.audio+extension,dialogue:core.dialogue+"\n\nPractice: change roles, replace the details with your own, then repeat without reading.",readingText:core.reading+"\n\nReading focus: "+guide,writingModel:core.model+"\n\nLevel target ("+level+"): "+guide,quizQuestion:core.question,quizOptions:core.choices,quizCorrect:core.answer,quizWhy:core.explanation+" "+guide};
+}
+
 function makeLessons(track:Track, level:string):Lesson[] {
  const stage = track==="CEFR" ? level : track==="IELTS" ? (Number(level)>=8?"C1":Number(level)>=6.5?"B2":Number(level)>=5?"B1":"A2") : (Number(level)>=800?"C1":Number(level)>=600?"B2":Number(level)>=400?"B1":"A2");
  const vocab = vocabulary(track,level);
@@ -162,6 +171,7 @@ function makeLessons(track:Track, level:string):Lesson[] {
   const difficulty = track==="CEFR" ? level : track==="IELTS" ? `IELTS ${level}` : `TOEIC target ${level}`;
   const exam = track==="IELTS" ? "Use IELTS-style academic/general topics; this is practice, not an official test." : track==="TOEIC" ? "Use workplace English. TOEIC Listening & Reading and TOEIC Speaking & Writing are separate test programmes." : "Use real-life communicative tasks and CEFR can-do outcomes.";
   const outputTarget = stage==="A1" ? "Target: short phrases and 4–6 simple sentences; use familiar words and clear pauses." : stage==="A2" ? "Target: a short connected message with basic linking words and understandable detail." : stage==="B1" ? "Target: a connected response with reasons, examples and mostly controlled common structures." : stage==="B2" ? "Target: a well-organised response with developed support, varied structures and appropriate register." : stage==="C1" ? "Target: flexible, precise communication with clear organisation, nuance and strong control." : "Target: precise, idiomatic and context-sensitive communication, including subtle stance and register.";
+  const material=getCoreMaterial(track,i,stage,level);
   const bandTarget = track==="IELTS" ? `Performance focus for band ${level}: ${level==="4.0"||level==="4.5"?"communicate basic information despite frequent limitations":Number(level)<6?"extend familiar topics and reduce repetition":Number(level)<7?"develop clear answers with relevant support and improve consistency":Number(level)<8?"handle complex ideas with flexibility and fewer errors": "sustain precise, fluent and appropriate communication"}. Half-band stages are guided practice targets, not official score guarantees.` : "";
   const listening = track==="TOEIC"
    ? `Listen to a workplace ${["short dialogue","telephone message","public announcement","meeting extract","training briefing"][i%5]}. First identify the situation and speakers; listen again for names, numbers, dates, purpose and implied next action. Note 5 key facts and explain one distractor you might confuse.`
@@ -195,7 +205,8 @@ function makeLessons(track:Track, level:string):Lesson[] {
    vocabulary:vocab.slice((i%4), (i%4)+5),
    deliverable:`Submit four outcomes: (1) listening notes and answers; (2) a recorded or partner-checked speaking response; (3) reading answers with text evidence; (4) a revised written response. Keep all four in your learning portfolio.`,
    checklist:["I understood the main message and identified supporting details.","I spoke with a clear purpose and developed my ideas.","I supported reading answers with evidence from the text.","I revised my writing for accuracy, organisation and audience."],
-   warmup:warmups[(i+n)%warmups.length], model:models[(i+1)%models.length], challenge:challenges[(i+2)%challenges.length], review:reviewItems, skillActivities:{Listening:activityBank.Listening.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề: ${topic}.`),Speaking:activityBank.Speaking.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề: ${topic}.`),Reading:activityBank.Reading.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề: ${topic}.`),Writing:activityBank.Writing.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề: ${topic}.`)}
+   warmup:warmups[(i+n)%warmups.length], model:models[(i+1)%models.length], challenge:challenges[(i+2)%challenges.length], review:reviewItems, skillActivities:{Listening:activityBank.Listening.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề ${topic}. Dùng kịch bản nghe phía dưới để kiểm tra ý chính, chi tiết và suy luận.`),Speaking:activityBank.Speaking.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề ${topic}. Thực hành hội thoại mẫu, đổi vai và thay thông tin bằng trải nghiệm thật.`),Reading:activityBank.Reading.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề ${topic}. Trả lời bằng chứng cứ lấy trực tiếp từ bài đọc.`),Writing:activityBank.Writing.map((x,j)=>`Bước ${j+1}: ${x} Chủ đề ${topic}. Phát triển bài viết mẫu thành sản phẩm của riêng bạn.`)},
+   audioScript:material.audioScript,dialogue:material.dialogue,readingText:material.readingText,writingModel:material.writingModel,quizQuestion:material.quizQuestion,quizOptions:material.quizOptions,quizCorrect:material.quizCorrect,quizWhy:material.quizWhy
   };
  });
 }
@@ -208,10 +219,13 @@ export default function CourseLibrary() {
  const [completed,setCompleted]=useState<string[]>([]);
  const [progressLoaded,setProgressLoaded]=useState(false);
  const [activeSkill,setActiveSkill]=useState<SkillName>("Listening");
+ const [quizAnswer,setQuizAnswer]=useState<number|null>(null);
+ const [quizChecked,setQuizChecked]=useState(false);
+ function playAudio(text:string){if(typeof window==="undefined"||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=0.88;window.speechSynthesis.speak(utterance);}
  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem("course-library-progress")||"[]");if(Array.isArray(saved))setCompleted(saved.filter(x=>typeof x==="string"));}catch{}setProgressLoaded(true);},[]);
  useEffect(()=>{if(progressLoaded){try{localStorage.setItem("course-library-progress",JSON.stringify(completed));}catch{}}},[completed,progressLoaded]);
  useEffect(()=>{
-  const handler=(event:Event)=>{const detail=(event as CustomEvent<{track:Track;level:string}>).detail;if(!detail)return;setTrack(detail.track);setLevel(detail.level);setOpen(0);setSearch("");setActiveSkill("Listening");};
+  const handler=(event:Event)=>{const detail=(event as CustomEvent<{track:Track;level:string}>).detail;if(!detail)return;setTrack(detail.track);setLevel(detail.level);setOpen(0);setSearch("");setActiveSkill("Listening");setQuizAnswer(null);setQuizChecked(false);};
   window.addEventListener("select-course-level",handler);return()=>window.removeEventListener("select-course-level",handler);
  },[]);
  const levels = track==="CEFR"?cefrLevels:track==="IELTS"?ieltsLevels:toeicLevels;
@@ -219,15 +233,15 @@ export default function CourseLibrary() {
  const key=`${track}-${level}`;
  const filtered=lessons.filter((l)=>l.title.toLowerCase().includes(search.toLowerCase()));
  const doneCount=lessons.filter((_,i)=>completed.includes(`${key}-${i}`)).length;
- function changeTrack(t:Track){setTrack(t);setLevel(t==="CEFR"?"A1":t==="IELTS"?"4.0":"250");setOpen(0);setSearch("");}
+ function changeTrack(t:Track){setTrack(t);setLevel(t==="CEFR"?"A1":t==="IELTS"?"4.0":"250");setOpen(0);setSearch("");setQuizAnswer(null);setQuizChecked(false);}
  function toggleDone(i:number){const id=`${key}-${i}`;setCompleted(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id]);}
  const current=lessons[open] || lessons[0];
  const skillText:Record<SkillName,string>={Listening:current.listening,Speaking:current.speaking,Reading:current.reading,Writing:current.writing};
- return <section id="course-library" className="mx-auto max-w-6xl px-5 pb-16">
+ return <section id="course-library" className="course-library mx-auto max-w-6xl px-5 pb-16">
   <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
    <div className="flex flex-wrap items-start justify-between gap-4">
-    <div><p className="text-sm font-black uppercase tracking-[.18em] text-blue-700">Open learning library · 100% free</p><h2 className="mt-2 text-4xl font-black text-slate-950 sm:text-5xl">THƯ VIỆN HỌC TIẾNG ANH</h2><p className="mt-2 max-w-3xl leading-7 text-slate-600">Chọn trực tiếp bất kỳ cấp độ nào bên dưới. Mỗi cấp độ gồm 10 bài học; mỗi bài có đủ 4 kỹ năng và 40 bước luyện tập nhỏ, kèm khởi động, khung mẫu, thử thách nâng cao, từ vựng, trọng tâm ngôn ngữ và tự đánh giá. Miễn phí, không tài khoản.</p></div>
-    <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800">33 CẤP ĐỘ · 330 BÀI HỌC · 13.200 BƯỚC LUYỆN TẬP CHI TIẾT</div>
+    <div><p className="text-sm font-black uppercase tracking-[.18em] text-blue-700">Open learning library · 100% free</p><h2 className="mt-2 text-4xl font-black text-slate-950 sm:text-5xl">THƯ VIỆN HỌC TIẾNG ANH</h2><p className="mt-2 max-w-3xl leading-7 text-slate-600">Chọn trực tiếp bất kỳ cấp độ nào bên dưới. Mỗi cấp độ gồm 10 bài học. Mỗi bài có kịch bản nghe, hội thoại mẫu, bài đọc, bài viết mẫu, câu hỏi có giải thích, cùng 40 bước luyện tập có hướng dẫn. Miễn phí, không tài khoản.</p></div>
+    <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800">33 CẤP ĐỘ · 330 BÀI HỌC · 1.320 MỤC TIÊU KỸ NĂNG · 13.200 BƯỚC HƯỚNG DẪN</div>
    </div>
    <div className="mt-7 grid gap-4 md:grid-cols-3">
     {(["CEFR","IELTS","TOEIC"] as Track[]).map(t=><button key={t} onClick={()=>changeTrack(t)} className={`rounded-2xl border p-4 text-left ${track===t?"border-blue-600 bg-blue-50 ring-2 ring-blue-100":"border-slate-200 hover:border-blue-300"}`}><span className="text-xs font-black uppercase tracking-wider text-slate-500">{t==="CEFR"?"General English":t==="IELTS"?"International English test":"Workplace English test"}</span><strong className="mt-1 block text-xl text-slate-900">{t}</strong><span className="mt-1 block text-sm text-slate-600">{t==="CEFR"?"A1 to C2 · six proficiency levels":t==="IELTS"?"Band 4.0 to 9.0 · half-band steps":"250 to 990 · 50-point steps and 990"}</span></button>)}
@@ -237,12 +251,12 @@ export default function CourseLibrary() {
     <label className="text-base font-black text-slate-900">TÌM BÀI HỌC<input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search lesson topic..." className="mt-2 w-full rounded-xl border-2 border-slate-300 px-4 py-4 text-lg font-semibold text-slate-950"/></label>
    </div>
    <div className="mt-5 rounded-2xl bg-slate-900 p-5 text-white">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-blue-200">Your selected pathway</p><h3 className="mt-1 text-2xl font-black">{track==="CEFR"?`CEFR ${level}`:track==="IELTS"?`IELTS Band ${level}`:`TOEIC ${level}`}</h3></div><div className="text-right"><p className="text-2xl font-black">{doneCount}/10</p><p className="text-xs text-slate-300">lessons completed on this visit</p></div></div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-wider text-blue-200">Your selected pathway</p><h3 className="mt-1 text-2xl font-black">{track==="CEFR"?`CEFR ${level}`:track==="IELTS"?`IELTS Band ${level}`:`TOEIC ${level}`}</h3></div><div className="text-right"><p className="text-2xl font-black">{doneCount}/10</p><p className="text-xs text-slate-300">lessons completed · saved in this browser</p></div></div>
     <p className="mt-3 text-sm leading-6 text-slate-200">{levelGoal(track,level)}</p>
     <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-700"><div className="h-full rounded-full bg-cyan-400" style={{width:`${doneCount*10}%`}}/></div>
    </div>
    <div className="mt-6 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
-    <div><h3 className="mb-3 text-xl font-black text-slate-950">10 BÀI HỌC TRONG CẤP ĐỘ NÀY</h3><div className="grid gap-2">{filtered.map(l=>{const i=lessons.indexOf(l);const done=completed.includes(`${key}-${i}`);return <button key={l.title} onClick={()=>setOpen(i)} className={`flex items-center gap-3 rounded-xl border p-3 text-left ${open===i?"border-blue-500 bg-blue-50":"border-slate-200 bg-white hover:bg-slate-50"}`}><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-black ${done?"bg-emerald-100 text-emerald-800":"bg-slate-100 text-slate-600"}`}>{done?"✓":String(i+1).padStart(2,"0")}</span><span className="min-w-0"><strong className="block text-base font-black text-slate-950">{l.title}</strong><small className="text-sm font-semibold text-slate-600">Đủ 4 kỹ năng</small></span></button>})}{filtered.length===0&&<p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">No lesson matches that search.</p>}</div></div>
+    <div><h3 className="mb-3 text-xl font-black text-slate-950">10 BÀI HỌC TRONG CẤP ĐỘ NÀY</h3><div className="grid gap-2">{filtered.map(l=>{const i=lessons.indexOf(l);const done=completed.includes(`${key}-${i}`);return <button key={l.title} onClick={()=>{setOpen(i);setQuizAnswer(null);setQuizChecked(false);}} className={`flex items-center gap-3 rounded-xl border p-3 text-left ${open===i?"border-blue-500 bg-blue-50":"border-slate-200 bg-white hover:bg-slate-50"}`}><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-black ${done?"bg-emerald-100 text-emerald-800":"bg-slate-100 text-slate-600"}`}>{done?"✓":String(i+1).padStart(2,"0")}</span><span className="min-w-0"><strong className="block text-base font-black text-slate-950">{l.title}</strong><small className="text-sm font-semibold text-slate-600">Đủ 4 kỹ năng</small></span></button>})}{filtered.length===0&&<p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">No lesson matches that search.</p>}</div></div>
     <article className="min-w-0 rounded-2xl border border-slate-200 p-4 sm:p-6">
      <p className="text-xs font-black uppercase tracking-widest text-blue-600">Lesson {open+1} of 10 · {current.context}</p><h3 className="mt-2 text-2xl font-black text-slate-900">{current.title}</h3><p className="mt-3 text-base font-semibold leading-8 text-slate-700">{current.goal}</p>
      <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -256,6 +270,13 @@ export default function CourseLibrary() {
         <p className="mt-3 text-sm font-semibold leading-7 text-slate-800">{skillText[skillName]}</p><details className="mt-3 rounded-xl border border-white/80 bg-white/80 p-3"><summary className="cursor-pointer text-sm font-black text-slate-900">MỞ 10 BƯỚC LUYỆN TẬP CHI TIẾT</summary><ol className="mt-3 list-decimal space-y-2 pl-5">{current.skillActivities[skillName].map(step=><li key={step} className="text-sm font-medium leading-6 text-slate-800">{step}</li>)}</ol></details>
        </article>)}
       </div>
+     </div>
+     <div className="mt-6 grid gap-4">
+      <section className="rounded-2xl border-2 border-sky-200 bg-sky-50 p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h4 className="text-xl font-black text-sky-950">🎧 LISTENING SCRIPT · KỊCH BẢN NGHE</h4><button onClick={()=>playAudio(current.audioScript)} className="rounded-xl bg-sky-700 px-5 py-3 text-base font-black text-white">▶ PHÁT AUDIO · GIỌNG ĐỌC TRÌNH DUYỆT</button></div><p className="mt-3 whitespace-pre-line text-lg font-medium leading-8 text-slate-900">{current.audioScript}</p><p className="mt-2 text-base font-bold text-sky-900">Nghe lần 1: nắm ý chính. Nghe lần 2: ghi tên riêng, số liệu, thời gian, lý do và kết luận.</p></section>
+      <section className="rounded-2xl border-2 border-violet-200 bg-violet-50 p-5"><h4 className="text-xl font-black text-violet-950">🗣️ SPEAKING DIALOGUE · HỘI THOẠI MẪU</h4><div className="mt-3 whitespace-pre-line rounded-xl bg-white p-4 text-lg font-semibold leading-8 text-slate-900">{current.dialogue}</div><button onClick={()=>playAudio(current.dialogue)} className="mt-3 rounded-xl border-2 border-violet-300 bg-white px-5 py-3 text-base font-black text-violet-900">▶ NGHE HỘI THOẠI · GIỌNG ĐỌC TRÌNH DUYỆT</button><p className="mt-3 text-base font-semibold leading-7 text-violet-950">Thực hành: đổi vai, thay thông tin cá nhân, nói lại không nhìn văn bản, sau đó mở rộng bằng một câu hỏi tiếp nối.</p></section>
+      <section className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5"><h4 className="text-xl font-black text-amber-950">📖 READING PASSAGE · BÀI ĐỌC</h4><p className="mt-3 whitespace-pre-line text-lg font-medium leading-8 text-slate-900">{current.readingText}</p><p className="mt-3 text-base font-bold text-amber-950">Nhiệm vụ: đặt tiêu đề, gạch chân câu chủ đề, tìm ba chi tiết hỗ trợ và viết tóm tắt bằng lời của bạn.</p></section>
+      <section className="rounded-2xl border-2 border-emerald-200 bg-emerald-50 p-5"><h4 className="text-xl font-black text-emerald-950">✍️ WRITING MODEL · BÀI VIẾT MẪU</h4><p className="mt-3 whitespace-pre-line text-lg font-medium leading-8 text-slate-900">{current.writingModel}</p><p className="mt-3 text-base font-bold text-emerald-950">Nhiệm vụ: viết phiên bản của riêng bạn, thay ví dụ chung bằng thông tin cụ thể, sau đó kiểm tra nội dung, bố cục, từ vựng và ngữ pháp.</p></section>
+      <section className="rounded-2xl border-2 border-indigo-200 bg-indigo-50 p-5"><h4 className="text-xl font-black text-indigo-950">📝 COMPREHENSION CHECK · CÂU HỎI KIỂM TRA</h4><p className="mt-3 text-lg font-black leading-8 text-slate-950">{current.quizQuestion}</p><div className="mt-3 grid gap-2">{current.quizOptions.map((option,i)=><button key={option} onClick={()=>{setQuizAnswer(i);setQuizChecked(false);}} className={`rounded-xl border-2 px-4 py-3 text-left text-lg font-bold ${quizAnswer===i?"border-indigo-600 bg-indigo-100":"border-white bg-white hover:border-indigo-300"}`}>{String.fromCharCode(65+i)}. {option}</button>)}</div><button disabled={quizAnswer===null} onClick={()=>setQuizChecked(true)} className="mt-4 rounded-xl bg-indigo-700 px-5 py-3 text-base font-black text-white disabled:opacity-40">KIỂM TRA ĐÁP ÁN</button>{quizChecked&&<div className={`mt-4 rounded-xl p-4 ${quizAnswer===current.quizCorrect?"bg-emerald-100 text-emerald-950":"bg-rose-100 text-rose-950"}`}><p className="text-lg font-black">{quizAnswer===current.quizCorrect?"Chính xác!":"Chưa chính xác – hãy đọc giải thích."}</p><p className="mt-2 text-base font-semibold leading-7">{current.quizWhy}</p></div>}</section>
      </div>
      <div className="mt-4"><h4 className="font-black text-slate-900">Language focus</h4><p className="mt-1 text-sm text-slate-600">{current.language}</p></div>
      <div className="mt-4"><h4 className="font-black text-slate-900">Vocabulary to activate</h4><div className="mt-2 flex flex-wrap gap-2">{current.vocabulary.map(w=><span key={w} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{w}</span>)}</div></div>

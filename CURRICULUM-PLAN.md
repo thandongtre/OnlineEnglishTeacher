@@ -1,37 +1,33 @@
-# Curriculum architecture – expanded edition
+# Curriculum and content design
 
-## Public homepage programme directory
+## Public programmes
 
-The homepage visibly presents all three learning programmes and every available target level. Learners can select a level directly from the programme cards; the page then opens the corresponding course pathway.
+1. General English: CEFR A1, A2, B1, B2, C1, C2.
+2. IELTS: band targets 4.0 to 9.0 in 0.5 increments.
+3. TOEIC: Listening & Reading score targets 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950 and 990.
 
-- CEFR General English: A1, A2, B1, B2, C1, C2 (6 levels)
-- IELTS preparation: 4.0 through 9.0 in 0.5-band increments (11 targets)
-- TOEIC preparation: 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 990 (16 targets)
+Every level is directly selectable from the homepage and contains ten lessons. All lesson records cover listening, speaking, reading and writing.
 
-Total: 33 selectable levels and 330 lessons (10 lessons per level).
+## Lesson package
 
-## Four-skill lesson architecture
+Each lesson includes:
+- Warm-up and level-appropriate learning goal.
+- Listening script with browser text-to-speech playback.
+- Speaking dialogue and role-play extension.
+- Original reading passage and evidence-finding task.
+- Writing model and an adaptation/revision task.
+- A comprehension question, options, correct answer and explanation.
+- Vocabulary, language focus, learning outcomes and self-review.
+- Ten guided activities for each of the four skills.
 
-Every lesson contains a dedicated task for Listening, Speaking, Reading and Writing. Each skill task is expanded into a ten-step practice sequence, giving 40 micro-practice steps per lesson and 13,200 skill-specific practice steps across the 330-lesson library. The lesson also includes:
+The current release contains 30 authored topic packs (ten for each programme). These packs are adapted across the 33 proficiency targets with different performance guidance. This is a scalable foundation, not a claim that all 330 lesson instances have entirely independent source recordings or unique long-form passages.
 
-- A measurable level-appropriate goal and real-world context
-- A pre-learning warm-up
-- A model response frame
-- Language focus and topic vocabulary
-- Four distinct skill tasks and their ten-step practice sequences
-- A stretch challenge
-- Learning outcomes and a self-review checklist
+## Assessment alignment and important distinctions
 
-The ten-step banks cover prediction, gist, detail, paraphrase and inference for Listening; pronunciation, shadowing, fluency, examples and follow-up questions for Speaking; skimming, scanning, text structure, vocabulary inference and evidence for Reading; and task analysis, planning, drafting, cohesion and editing for Writing.
+- CEFR learning outcomes use action-oriented can-do descriptors and the six common reference levels.
+- IELTS practice uses the public four-criterion frameworks for Writing and Speaking, plus listening/reading comprehension practice. Lesson samples are not official IELTS items and cannot award an official band.
+- TOEIC 250–990 denotes a Listening & Reading total-score target. TOEIC Speaking and Writing are separate tests with separate task formats and score scales. Four-skill learning is included, but the site does not incorrectly treat the L&R score as a four-skill score.
 
-## Readability and access
+## Audio and privacy
 
-- All programme levels are visible on the homepage without opening a dropdown.
-- Level cards are large, high-contrast and keyboard accessible.
-- Typography and body line-height are increased for easier reading.
-- No account, login, email, password or paid subscription is required.
-- Course progress is stored locally in the learner's browser.
-
-## Assessment notes
-
-IELTS and TOEIC activities are practice resources, not official examinations or score guarantees. TOEIC Listening & Reading and TOEIC Speaking & Writing are distinct test programmes; the TOEIC 250–990 target labels refer to the Listening & Reading score scale, while separate Speaking and Writing practice is provided in the course.
+Audio playback uses browser Speech Synthesis, so spoken audio is generated on the learner's device from the visible script. It is not a pre-recorded studio MP3. Progress is stored locally in the browser; no account, login, paid API or cloud profile is required.

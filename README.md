@@ -54,3 +54,20 @@ The Next.js static export setting writes the ready-to-publish website into `out/
 The homepage now displays every level in all three programmes: CEFR A1–C2, IELTS 4.0–9.0 (0.5 steps), and TOEIC 250–990 (listed targets). Select any level card to jump to that course. Each of the 33 levels contains 10 lessons. Every lesson includes all four skills, ten micro-practice steps per skill, warm-up, model response frame, vocabulary, language focus, extension challenge and self-assessment. This creates 13,200 skill-specific micro-practice steps across the 330 lessons.
 
 The interface uses larger, bolder typography and high-contrast programme cards. It remains free and does not require registration or login. Progress is saved in the current browser only.
+
+## Expanded lesson content (readability + 4-skill practice)
+
+- The homepage retains all 33 selectable targets: CEFR A1–C2, IELTS 4.0–9.0 in half-band steps, and TOEIC 250–990.
+- Each selected level contains 10 lessons. Each lesson now includes an original topic-specific listening script, role-play dialogue, reading passage, writing model, a comprehension question with answer explanation, and 40 guided skill-practice prompts (10 per skill).
+- The lesson material is organised into 30 original topic packs (10 per programme) and adapted with level-specific task guidance for each of the 33 targets. It is not 330 wholly unrelated long-form scripts; the same core scenario may recur at a different proficiency target with a changed learning demand.
+- Listening and dialogue playback use the browser's built-in Speech Synthesis API. These are generated spoken voices, not studio-recorded MP3 files. Availability and voice quality depend on the user's browser and operating system. No paid API or login is required.
+- Writing samples are learning models, not guaranteed IELTS band-score exemplars. IELTS criteria and official test formats should be checked against current official materials.
+- Progress remains local to the browser using localStorage; there is no account or cloud sync.
+
+## Standards references used for lesson design
+
+- Council of Europe CEFR descriptors: https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors
+- IELTS scoring detail and four skill assessment information: https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail
+- IELTS Writing preparation and assessment criteria: https://ielts.org/take-a-test/preparation-resources/writing-test-resources
+- ETS TOEIC Listening & Reading overview: https://www.ets.org/toeic/about/listening-reading.html
+- ETS TOEIC Speaking & Writing overview: https://www.ets.org/toeic/about/speaking-writing.html
