@@ -4,3 +4,4 @@ Vietnamese meanings and examples: derived from the Free Vietnamese Dictionary Pr
 IPA: github.com/open-dict-data/ipa-dict (MIT).
 English definitions: WordNet, Princeton University (WordNet License).
 Changes: entries were filtered, shortened and merged automatically.
+Vietnamese meanings of many common words were corrected by fix_meanings.py.
