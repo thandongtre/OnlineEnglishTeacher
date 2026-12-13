@@ -1,0 +1,22 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luyện từ vựng & ngữ pháp A1–C2</title>
+<style>:root{color-scheme:light dark}body{font:17px system-ui,sans-serif;max-width:36rem;margin:auto;padding:1rem}button,select,input{font:inherit;padding:.6rem;margin:.25rem 0}#opts button{display:block;width:100%;text-align:left}#q{font-size:1.3rem}</style></head><body>
+<a href="./">← Trang chính</a><h1>Luyện tập miễn phí</h1>
+<select id="lv" aria-label="Cấp độ"></select> <select id="type" aria-label="Dạng bài"><option value="en">Anh → Việt</option><option value="vi">Việt → Anh</option><option value="sp">Viết chính tả (nghe)</option><option value="gr">Ngữ pháp</option><option value="rd">Đọc hiểu</option><option value="ls">Nghe hiểu</option></select>
+<p id="text"></p><p id="q"></p><div id="opts"></div><p id="fb" aria-live="polite"></p><button id="next">Câu tiếp</button><p id="score"></p>
+<script src="bank.js"></script><script src="bank2.js"></script><script>
+const $=i=>document.getElementById(i),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let queue=[],ok=0,total=0;
+for(const k in BANK)$('lv').add(new Option(k,k));
+function reset(){queue=[];ok=total=0;next()}
+function next(){const L=BANK[$('lv').value],t=$('type').value,words=L.w.split(';').map(s=>s.split('='));
+if(!queue.length)queue=mix(t==='gr'?L.g:t==='rd'||t==='ls'?L.q:words);const it=queue.pop();$('fb').textContent='';$('opts').textContent='';$('score').textContent=`Đúng ${ok}/${total}`;
+const btn=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('opts').append(b);return b};
+let done=false;$('text').textContent=t==='rd'?L.p:'';window.speechSynthesis?.cancel();
+if(t==='ls')btn('🔊 Nghe đoạn văn',()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(L.p);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)});const grade=(right,ans)=>{if(done)return;done=true;total++;if(right)ok++;$('fb').textContent=right?'✅ Đúng':'❌ Đáp án: '+ans;$('score').textContent=`Đúng ${ok}/${total}`};
+if(t==='sp'){const say=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(it[0]);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)};
+$('q').textContent='Nghĩa: '+it[1];btn('🔊 Nghe',say);const i=document.createElement('input');i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label','Gõ từ tiếng Anh');$('opts').append(i);btn('Kiểm tra',()=>grade(i.value.trim().toLowerCase()===it[0],it[0]));return}
+let q,right,opts;
+if(t==='gr'||t==='rd'||t==='ls'){[q,...opts]=it.split('|');right=opts[0]}else{const a=t==='en'?0:1;q=it[a];right=it[1-a];opts=[right,...mix(words.filter(w=>w!==it&&w[0]!==it[0])).slice(0,3).map(w=>w[1-a])]}
+$('q').textContent=q;mix(opts).forEach(o=>btn(o,()=>grade(o===right,right)))}
+$('lv').onchange=$('type').onchange=reset;$('next').onclick=next;reset();
+</script></body></html>

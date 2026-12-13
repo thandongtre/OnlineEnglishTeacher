@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kho từ vựng A1–C2</title>
+<style>:root{color-scheme:light dark}body{font:17px system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}button,select,input{font:inherit;padding:.55rem;margin:.2rem 0}#main button.opt{display:block;width:100%;text-align:left}article{border-bottom:1px solid #8885;padding:.6rem 0}small{opacity:.75}footer{margin-top:2rem;font-size:.8rem}</style></head><body>
+<a href="./">← Trang chính</a> · <a href="practice.html">Ngữ pháp, đọc, nghe</a><h1>Kho từ vựng A1–C2</h1>
+<select id="lv" aria-label="Cấp độ"></select> <select id="mode" aria-label="Chế độ"><option value="list">Tra cứu</option><option value="en">Anh → Việt</option><option value="vi">Việt → Anh</option><option value="sp">Nghe viết</option><option value="cz">Điền từ vào câu</option><option value="st">Hiểu nghĩa câu</option></select>
+<input id="find" type="search" placeholder="Tìm từ hoặc nghĩa (trong cấp đang chọn)"><div id="main" aria-live="polite"></div>
+<footer>Nguồn dữ liệu và giấy phép: <a href="CREDITS.txt">CREDITS</a>. Dữ liệu ghép tự động, có thể có lỗi.</footer>
+<script>
+const $=i=>document.getElementById(i),rnd=a=>a[Math.random()*a.length|0],mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let data=[],page=0,ok=0,n=0;
+const el=(tag,text,parent=$('main'))=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
+const re=w=>new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+async function load(){$('main').textContent='Đang tải…';const l=$('lv').value;try{const d=await(await fetch(`lib_${l}.json`)).json();if(l!==$('lv').value)return;data=d;page=ok=n=0;show()}catch{$('main').textContent='Không tải được dữ liệu. Hãy thử lại.'}}
+function show(){$('main').textContent='';const m=$('mode').value;$('find').hidden=m!=='list';if(!data.length)return;m==='list'?list():quiz(m)}
+function list(){const q=$('find').value.trim().toLowerCase(),f=data.filter(x=>!q||x[0].toLowerCase().includes(q)||x[3].toLowerCase().includes(q));
+el('p',`${f.length} từ`);for(const[w,p,i,vi,def,ex]of f.slice(page*20,page*20+20)){const a=el('article','');el('b',w+' ',a);el('small',`${p} ${i} `,a);el('button','🔊',a).onclick=()=>say(w);el('div',vi,a);if(def)el('small',def,a);for(const[e,v]of ex)el('div',`• ${e} — ${v}`,a)}
+if(page)el('button','← Trước').onclick=()=>{page--;show()};if((page+1)*20<f.length)el('button','Sau →').onclick=()=>{page++;show()}}
+function quiz(m){let pool=data;if(m==='cz')pool=data.filter(x=>x[5].some(e=>re(x[0]).test(e[0])));if(m==='st')pool=data.filter(x=>x[5].length);
+const it=rnd(pool),[w,,,vi]=it;let q,right,opts,done=false;const score=el('small',`Đúng ${ok}/${n}`);
+if(m==='en'){q=w;right=vi;opts=data.filter(x=>x[3]!==vi).map(x=>x[3])}
+else if(m==='vi'){q=vi;right=w;opts=data.filter(x=>x[0]!==w&&x[3]!==vi).map(x=>x[0])}
+else if(m==='sp'){q='Nghĩa: '+vi;right=w}
+else if(m==='cz'){const e=rnd(it[5].filter(e=>re(w).test(e[0])));q=e[0].replace(new RegExp(re(w).source,'gi'),'_____')+' ('+e[1]+')';right=w;opts=data.filter(x=>x[0]!==w&&x[1]===it[1]).map(x=>x[0])}
+else{const e=rnd(it[5]);q=e[0];right=e[1];opts=pool.filter(x=>x!==it).map(x=>x[5][0][1]).filter(v=>v!==right)}
+el('h3',q);const grade=a=>{if(done)return;done=true;n++;const good=a.trim().toLowerCase()===right.toLowerCase();if(good)ok++;fb.textContent=(good?'✅ Đúng. ':'❌ Đáp án: '+right+'. ')+`${w} ${it[2]}: ${vi}`;score.textContent=`Đúng ${ok}/${n}`};
+if(m==='sp'){el('button','🔊 Nghe').onclick=()=>say(w);const i=el('input','');i.autocapitalize='off';i.spellcheck=false;i.setAttribute('aria-label','Gõ từ tiếng Anh');el('button','Kiểm tra').onclick=()=>grade(i.value)}
+else mix([right,...mix([...new Set(opts)]).slice(0,3)]).forEach(o=>{const b=el('button',o);b.className='opt';b.onclick=()=>grade(o)});
+const fb=el('p','');el('button','Câu tiếp').onclick=show}
+for(const l of 'A1 A2 B1 B2 C1 C2'.split(' '))$('lv').add(new Option(l,l));
+$('lv').onchange=load;$('mode').onchange=()=>{ok=n=0;show()};$('find').oninput=()=>{page=0;show()};load();
+</script></body></html>

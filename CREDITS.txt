@@ -1,0 +1,6 @@
+Vocabulary levels A1-B2: CEFR-J Wordlist v1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies (via github.com/openlanguageprofiles/olp-en-cefrj).
+Vocabulary levels C1-C2: Octanove Vocabulary Profile, CC BY-SA 4.0.
+Vietnamese meanings and examples: derived from the Free Vietnamese Dictionary Project by Ho Ngoc Duc (GPL), via github.com/meokisama/EVDictionaryGUI.
+IPA: github.com/open-dict-data/ipa-dict (MIT).
+English definitions: WordNet, Princeton University (WordNet License).
+Changes: entries were filtered, shortened and merged automatically.
